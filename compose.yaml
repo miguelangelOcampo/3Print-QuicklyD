@@ -1,0 +1,48 @@
+services:
+  #Contenedores que conforman la app
+
+  # Contenedor de la base de datos PostgreSQL
+  db:
+    image: postgres:17-alpine # Utiliza la imagen oficial de PostgreSQL versión 17 basada en Alpine Linux
+    container_name: 3print_quicklyd_postgres # Nombre del contenedor de la base de datos.
+
+    restart: unless-stopped # El contenedor se reiniciará automáticamente a menos que se detenga manualmente.
+
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER} # Usuario de la base de datos, definido en el archivo .env
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD} # Contraseña de la base de datos, definida en el archivo .env
+      POSTGRES_DB: ${POSTGRES_DB} # Nombre de la base de datos, definido
+
+    ports:
+      - "5432:5432" # Mapea el puerto 5432 del contenedor al puerto 5432 del host.
+
+    volumes: 
+      - postgres_data:/var/lib/postgresql/data # Direccion de almacenamiento persistente para los datos de PostgreSQL.
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  api:
+    build: 
+      context: .
+      dockerfile: Dockerfile # Construye la imagen del contenedor de la API a partir del Dockerfile en el directorio actual.
+
+    container_name: 3print_quicklyd_api # Nombre del contenedor de la API. 
+    
+    restart: unless-stopped # El contenedor se reiniciará automáticamente a menos que se detenga manualmente.
+    
+    ports:
+        - "8000:8000" # Mapea el puerto 8000 del contenedor al puerto 8000 del host.
+    volumes:
+        - ./app:/app/app # Mapea el directorio local ./app al directorio /app/app dentro del contenedor para desarrollo en caliente.
+    env_file:
+        - .env # Carga las variables de entorno desde el archivo .env
+    depends_on:
+      db:
+        condition: service_healthy # La API depende de que el contenedor de la base de datos esté saludable antes de iniciarse.
+
+# Volumenes para almacenamiento persistente
+volumes:
+  postgres_data: # Volumen para almacenar los datos de PostgreSQL de manera persistente.
