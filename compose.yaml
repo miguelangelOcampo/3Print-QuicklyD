@@ -14,7 +14,7 @@ services:
       POSTGRES_DB: ${POSTGRES_DB} # Nombre de la base de datos, definido
 
     ports:
-      - "5432:5432" # Mapea el puerto 5432 del contenedor al puerto 5432 del host.
+      - "5433:5432" # Mapea el puerto 5433 del host al puerto 5432 del contenedor
 
     volumes: 
       - postgres_data:/var/lib/postgresql/data # Direccion de almacenamiento persistente para los datos de PostgreSQL.
@@ -37,6 +37,8 @@ services:
         - "8000:8000" # Mapea el puerto 8000 del contenedor al puerto 8000 del host.
     volumes:
         - ./app:/app/app # Mapea el directorio local ./app al directorio /app/app dentro del contenedor para desarrollo en caliente.
+        - ./migrations:/app/migrations
+        - ./alembic.ini:/app/alembic.ini
     env_file:
         - .env # Carga las variables de entorno desde el archivo .env
     depends_on:
