@@ -1,4 +1,4 @@
-# Construir la imagen de Docker
+# Construir la imagen de Docker para una aplicación FastAPI
 FROM python:3.14-slim
 
 # Establecer el directorio de trabajo

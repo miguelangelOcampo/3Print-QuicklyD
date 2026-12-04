@@ -20,6 +20,7 @@ SessionLocal = sessionmaker(
     bind=engine      #$ Vincula la sesión con el motor de base de datos creado anteriormente 
 )
 
+
 # CLase base para los modelos ORM (Permiten construiir bases de datos a partir de clases con Python)
 class Base(DeclarativeBase):
     pass
@@ -28,6 +29,6 @@ class Base(DeclarativeBase):
 def get_db():
     db: Session = SessionLocal() #$ Se guarda una sesion de la BD en la variable db
     try:
-        yield db #$ "yield", funciona como un "return" pero pausa la ejecucion de la funcion en ves de finalizarla
+        yield db #$ "yield", funciona como un "return" pero pausa la ejecucion de la funcion en vez de finalizarla
     finally:
         db.close() #$ No importa el resultado, se cierra la base de datos al finalizar la operación

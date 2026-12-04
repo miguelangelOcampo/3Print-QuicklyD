@@ -6,6 +6,8 @@ from sqlalchemy.orm import Session # Se importa Session para manejar sesiones de
 from app.core.config import settings
 from app.database import get_db
 
+from app.routers import categorias #, productos
+
 # Instancia principal
 app = FastAPI(
     title=settings.APP_NAME,  # Se establece el nombre de la aplicación a partir de la configuración
@@ -13,8 +15,11 @@ app = FastAPI(
     debug=settings.DEBUG,  # Se establece el modo de depuración a partir de la configuración
 )
 
-# rutas de la aplicacion
+# routers
+app.include_router(categorias.router)
+#$ app.include_router(productos.router)
 
+# rutas para comprobacion de la aplicacion
 @app.get("/")  # Se define una ruta GET en la raíz de la aplicación
 def inicio():  
     return {"mensaje": "Bienvenido a la API de 3Print QuicklyD",
