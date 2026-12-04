@@ -61,14 +61,14 @@ class Producto(Base):
     # Si exite un producto asociado a una categoria o viceversa se puede hacer producto.categoria
 
     fecha_creacion: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True),
-        server_default=func.now(),
+        DateTime(timezone=True), # Se define la columna 'fecha_creacion' como un tipo de dato DateTime con soporte para zona horaria
+        server_default=func.now(), # Se establece que el valor predeterminado de la columna 'fecha_creacion' es la fecha y hora actual
         nullable=False
     )
 
     fecha_actualizacion: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True),
+        DateTime(timezone=True), # Se define la columna 'fecha_actualizacion' como un tipo de dato DateTime con soporte para zona horaria
         server_default=func.now(),
-        onupdate=func.now(),
+        onupdate=func.now(), # Se establece que el valor de la columna 'fecha_actualizacion' se actualice automáticamente cuando se modifique el registro
         nullable=False
     )

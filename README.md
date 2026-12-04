@@ -14,19 +14,21 @@ Se opto por desarollar el programa con el fin de aprender y practicar la estruct
 - **.gitignore**: Define que archivos no se incluiran al repositorio.
 - **README.md**: Documentacion del proyecto.
 
-### Estructura por capas
+### Estructura por capas 
+#### Por orden de construccion:
 
-- **routers**: Rutas y endpoints, tendran las responsabilidades por funcionalidades separadas.
-- **models**: Modelo de los datos, es donde se difine la estructura que representan las entidades **de la base de datos**(Como tipo de variable, si es una llave primaria, etc) se hace uso de sqlalchemy.
-- **schemas**: Contiene la estructura o representacion logica de las entidades a nivel funcional o **de la aplicacion** como comportamientos y metodos.
-- **services**: Reglas de negocio de la aplicacion, comprobacion de condiciones, forma en que se guardan y se prepara la informacion para ser guardada.
-- **static**: Carpeta contiene archivos que utilizamos para darle apariencia y comportamiento a nuestra aplicación, como estilos en css, scripts js, imagenes. Es el comportamiento estatico de la app para controlar solamente la apariencia general.
+1. **models**: Modelo de los datos, es donde se difine la **estructura que representan las entidades de la base de datos**(Como tipo de variable, si es una llave primaria, etc) se hace uso de sqlalchemy ORM.
+2. **schemas**: Contiene la estructura o representacion logica de las entidades a nivel funcional o de la aplicacion como **comportamientos y metodos orientado a las Reglas de validaciones para los datos del CRUD**. Usamos las validaciones con **pydantic** para establecer reglas a los datos.
+3. **services**: Reglas de negocio de la aplicacion, comprobacion de condiciones, forma en que se guardan y se prepara la informacion para ser guardada. Se encarga de las operaciones en la base de datos y de la logica de negocio, **contiene las funciones para el CRUD**.
+4. **routers**: Rutas y endpoints, tendran las responsabilidades por funcionalidades separadas. Son los que **reciben las solicitudes HTTP del cliente y determinana que funcion del CRUD se ejecuta para devolver una respuesta** por medio de metodos HTTP (GET, POST, PUT, DELETE).
+
+ **static**: Carpeta contiene archivos que utilizamos para darle apariencia y comportamiento a nuestra aplicación, como estilos en css, scripts js, imagenes. Es el comportamiento estatico de la app para controlar solamente la apariencia general.
 - **templates**: Plantillas o vistas desarolladas en HTML con jinja2 y Bootstrap.
 - **core**: Centraliza la configuracion y variables del entorno.
 
 ## Descripcion del proyecto
 
- 3Print QuicklyD s una aplicación web orientada a la gestión de pedidos y servicios de impresión 3D. Su objetivo es ofrecer una plataforma donde los usuarios puedan explorar un catálogo de modelos disponibles, consultar sus características, precios y tiempos estimados de impresión, así como solicitar cotizaciones para la fabricación de diseños personalizados.
+ 3Print QuicklyD es una aplicación web orientada a la gestión de pedidos y servicios de impresión 3D. Su objetivo es ofrecer una plataforma donde los usuarios puedan explorar un catálogo de modelos disponibles, consultar sus características, precios y tiempos estimados de impresión, así como solicitar cotizaciones para la fabricación de diseños personalizados.
 
 La plataforma permitirá a los clientes registrarse e iniciar sesión para gestionar sus solicitudes, adjuntar archivos de referencia y consultar el estado de sus pedidos.
 
@@ -75,3 +77,71 @@ La primera versión contempla:
 7. Persistencia de información en PostgreSQL.
 
 8. Ejecución del entorno mediante Docker Compose.
+
+## Diseño de datos 
+
+### Categoria
+
+id | nombre | descripcion | activo | fecha_creacion fecha_actualizacion
+
+id: int, primary_key, index = True
+nombre: str(50), nulleable = False, unique = True
+descripcion: str(255), nulleable = True
+activo: bool, nulleable = False, default = True
+fecha_creacion: datetime, DateTime(timezone=True),nulleable = False, default = func.now()
+fecha_actualizacion: datetime,DateTime(timezone=True), nulleable = False, default = func.now(), 
+
+### Producto
+
+id | nombre | stock | precio | descripcion | activo | categoria_id | fecha_creacion | fecha_actualizacion
+
+id: int, primary_key, index = True
+nombre: str(100), nulleable = False
+stock: int, nulleable = False, default = 0
+precio: Decimal, nulleable = False, decimal_places = 2
+descripcion: str(255), nulleable = True
+activo: bool, nulleable = False, default = True
+categoria_id: int, foreign_key = "Categoria.id"
+fecha_creacion: datetime, DateTime(timezone=True), nulleable = False, default = func.now()
+fecha_actualizacion: datetime, DateTime(timezone=True), nulleable = False, default = func.now()
+
+### Arquitectura del sistema
+
+3Print QuicklyD utiliza una arquitectura cliente-servidor compuesta por tres componentes principales:
+```text
++---------------------------+
+|          CLIENTE          |
+|                           |
+|       Pagina Web          |
+|        Frontend           |
++---------------------------+
+             |
+             | HTTP / HTTPS
+             | JSON
+             v
++---------------------------+
+|          SERVIDOR         |
+|                           |
+|          FastAPI          |
+|          Backend          |
+|                           |
+|  - Routers                |
+|  - Schemas                |
+|  - Services               |
+|  - Models                 |
++---------------------------+
+             |
+             | SQLAlchemy
+             | SQL
+             v
++---------------------------+
+|        BASE DE DATOS      |
+|                           |
+|         PostgreSQL        |
+|                           |
+|  - Usuarios               |
+|  - Categorias             |
+|  - Productos              |
+|  - Cotizaciones           |
++---------------------------+
+```

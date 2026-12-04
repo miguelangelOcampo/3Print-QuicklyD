@@ -37,7 +37,7 @@ class Categoria(Base):
     )
 
     fecha_actualizacion: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True),  # Se define la columna 'fecha_actualizacion' como
+        DateTime(timezone=True),  # Se define la columna 'fecha_actualizacion' como un DateTime(timezone=True) indicando que solo se reciben fechas y horas con informacion horaria
         server_default=func.now(),  # Se establece que el valor predeterminado de la columna 'fecha_actualizacion' es la fecha y hora actual
         onupdate=func.now(),  # Se establece que la columna 'fecha_actualizacion' se actualizará automáticamente con la fecha y hora actual cada vez que se modifique el registro
         nullable=False,  # Se establece que la columna 'fecha_actualizacion' no puede ser nula
