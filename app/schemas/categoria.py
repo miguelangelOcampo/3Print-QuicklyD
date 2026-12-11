@@ -46,3 +46,5 @@ class CategoriaResponse(CategoriaBase):
     fecha_creacion: datetime
     fecha_actualizacion: datetime
     
+#* Nota: tenemos un esquema para eliminar categorias ya que no necesitamos enviarle nada al cliente,
+#* solo necesitamos el id de la categoria que queremos eliminar y eso lo hacemos en la ruta.

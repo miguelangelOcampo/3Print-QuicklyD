@@ -105,43 +105,39 @@ categoria_id: int, foreign_key = "Categoria.id"
 fecha_creacion: datetime, DateTime(timezone=True), nulleable = False, default = func.now()
 fecha_actualizacion: datetime, DateTime(timezone=True), nulleable = False, default = func.now()
 
+### Usuarios
+id | nombre | email |email_verificable | password | telefono | activo | fecha_registro | fecha_actualizacion|
+
+id: int, primary_key, index = True, autoincrement = True
+nombre: str(100), nulleable = False
+email: str(100), nulleable = False, unique = True
+email_verificable: bool, nulleable = False, default = False
+password_hash: str(255), nulleable = False
+telefono: str(20), nulleable = True
+activo: bool, nulleable = False, default = True
+fecha_registro: datetime, DateTime(timezone=True), nulleable = False, default = func.now()
+fecha_actualizacion: datetime, DateTime(timezone=True), nulleable = False, default = func.now()
+
+### Verificacion de correo
+id | usuario_id | codigo | fecha_expiracion | fecha_creacion | utilizado |
+id: int, primary_key, index = True, autoincrement = True
+usuario_id: int, foreign_key = "Usuarios.id", nulleable = False
+codigo_hash: str(255), nulleable = False
+fecha_expiracion: datetime, DateTime(timezone=True), nulleable = False,
+funcion = lambda: datetime.now(timezone.utc) + timedelta(minutes=5)
+fecha_creacion: datetime, DateTime(timezone=True), nulleable = False, default = func.now()
+utilizado: bool, nulleable = False, default = False
+
+
 ### Arquitectura del sistema
 
 3Print QuicklyD utiliza una arquitectura cliente-servidor compuesta por tres componentes principales:
-```text
-+---------------------------+
-|          CLIENTE          |
-|                           |
-|       Pagina Web          |
-|        Frontend           |
-+---------------------------+
-             |
-             | HTTP / HTTPS
-             | JSON
-             v
-+---------------------------+
-|          SERVIDOR         |
-|                           |
-|          FastAPI          |
-|          Backend          |
-|                           |
-|  - Routers                |
-|  - Schemas                |
-|  - Services               |
-|  - Models                 |
-+---------------------------+
-             |
-             | SQLAlchemy
-             | SQL
-             v
-+---------------------------+
-|        BASE DE DATOS      |
-|                           |
-|         PostgreSQL        |
-|                           |
-|  - Usuarios               |
-|  - Categorias             |
-|  - Productos              |
-|  - Cotizaciones           |
-+---------------------------+
+```mermaid
+flowchart TD
+    Cliente["<b>CLIENTE</b><br/>Página Web<br/>Frontend"]
+    Servidor["<b>SERVIDOR</b><br/>FastAPI (Backend)<br/>• Routers<br/>• Schemas<br/>• Services<br/>• Models"]
+    DB[("<b>BASE DE DATOS</b><br/>PostgreSQL<br/>• Usuarios<br/>• Categorías<br/>• Productos<br/>• Cotizaciones")]
+
+    Cliente -->|"HTTP / HTTPS<br/>JSON"| Servidor
+    Servidor -->|"SQLAlchemy<br/>SQL"| DB
 ```
