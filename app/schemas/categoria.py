@@ -17,13 +17,11 @@ class CategoriaBase(BaseModel):
         max_length=255,
     )
 
-#* Esquema para crear categorias(Valida los datos para registrar)
-#* =============================
+#* Esquema para crear categorias(Valida los datos para registrar una nueva categoria)
 class CategoriaCreate(CategoriaBase):
     activo: bool = True
 
 #* Esquema para actualizar las categorias(permite modificar campos)
-#* =============================
 class CategoriaUpdate(CategoriaBase):
     nombre: str | None = Field(
         default = None,
@@ -37,8 +35,6 @@ class CategoriaUpdate(CategoriaBase):
     activo: bool | None = None
 
 #* Esquema para responder al cliente(Mostrar una categoria al cliente)
-#* =============================
-
 class CategoriaResponse(CategoriaBase):
     model_config = ConfigDict(from_attributes=True) #* Permite que se puedan leer los atributos directamente del objeto, ya no tendriamos que extrear cada atributo de forma manual
     id: int                                         #* Entonces no tendriamos que hacer categoria.id, categoria.nombre, etc..
