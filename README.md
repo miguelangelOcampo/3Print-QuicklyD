@@ -93,7 +93,7 @@ fecha_actualizacion: datetime,DateTime(timezone=True), nulleable = False, defaul
 
 ### Producto
 
-id | nombre | stock | precio | descripcion | activo | categoria_id | fecha_creacion | fecha_actualizacion
+id | nombre | stock | precio | descripcion | activo | categoria_id | fecha_creacion | fecha_actualizacion 
 
 id: int, primary_key, index = True
 nombre: str(100), nulleable = False
@@ -106,7 +106,7 @@ fecha_creacion: datetime, DateTime(timezone=True), nulleable = False, default = 
 fecha_actualizacion: datetime, DateTime(timezone=True), nulleable = False, default = func.now()
 
 ### Usuarios
-id | nombre | email |email_verificable | password | telefono | activo | fecha_registro | fecha_actualizacion|
+id | nombre | email |email_verificable | password | telefono | activo | fecha_registro | fecha_actualizacion | rol
 
 id: int, primary_key, index = True, autoincrement = True
 nombre: str(100), nulleable = False
@@ -117,6 +117,8 @@ telefono: str(20), nulleable = True
 activo: bool, nulleable = False, default = True
 fecha_registro: datetime, DateTime(timezone=True), nulleable = False, default = func.now()
 fecha_actualizacion: datetime, DateTime(timezone=True), nulleable = False, default = func.now()
+rol: str(20), nulleable = False, default = "cliente",
+server_default = "cliente",
 
 ### Verificacion de correo
 id | usuario_id | codigo | fecha_expiracion | fecha_creacion | utilizado |

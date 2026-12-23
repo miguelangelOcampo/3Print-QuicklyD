@@ -3,11 +3,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
 from app.database import get_db
-from app.schemas.categoria import(
-    CategoriaCreate,
-    CategoriaUpdate,
-    CategoriaResponse,
-)
+from app.schemas.categoria import CategoriaCreate, CategoriaUpdate, CategoriaResponse
 from app.services import categoria_service
 
 router = APIRouter(prefix="/categorias", tags=["Categorias"]) #Prefico y agrupacion del router categorias
@@ -41,7 +37,7 @@ def consultar_categoria(categoria_id: int, db: Session = Depends(get_db)):
         return categoria
 
 # Actualizar una categoria
-@router.post("/{categoria_id}", response_model=CategoriaResponse)
+@router.patch("/{categoria_id}", response_model=CategoriaResponse)
 def actualizar_categoria(categoria_id: int, datos: CategoriaUpdate, db: Session = Depends(get_db)):
     categoria = categoria_service.obetener_categoria(db, categoria_id)
     if categoria is None:
@@ -65,5 +61,6 @@ def eliminar_categoria(categoria_id: int, db: Session = Depends(get_db)):
               "mensaje":"Categoria eliminada correctamente."
          }
     except IntegrityError:
+         db.rollback()
          raise HTTPException(status_code=status.HTTP_409_CONFLICT,detail="No se pudo eliminar la categoria. Verifica que la categoria no tenga productos asociados")
 

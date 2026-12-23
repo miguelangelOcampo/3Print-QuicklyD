@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
 from app.database import get_db # obtenemos la sesion de la base de datos para poder hacer consultas y transacciones
-from app.schemas.producto import (ProductoCreate,ProductoUpdate,ProductoResponse) # importamos funciones de los esquemas de producto
+from app.schemas.producto import ProductoCreate,ProductoUpdate,ProductoResponse # importamos funciones de los esquemas de producto
 
 from app.services import producto_service
 
